@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header"><h1>Lista de Clientes</h1></div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">NOMBRE</th>
+            <th scope="col">DIRECCIÓN</th>
+            <th scope="col">CONTACTO</th>
+            <th scope="col">ACCIONES</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cliente of clientes; track cliente.idCliente) {
+          <tr>
+            <td>{{cliente.idCliente}}</td>
+            <td>{{cliente.nombre}}</td>
+            <td>{{cliente.direccion}}</td>
+            <td>{{cliente.contacto}}</td>
+            <td>
+              <div class="btn-group" role="group">
+                <button type="button" class="btn btn-danger"><i class="bi bi-trash" (click)="eliminarButtom(cliente)"></i></button>
+                <button type="button" class="btn btn-warning"><i class="bi bi-pen" (click)="editarButtom(cliente)"></i></button>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

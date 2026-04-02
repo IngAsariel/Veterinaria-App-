@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header"><h1>Editar Mascota</h1></div>
+    <div class="card-body">
+      <form>
+        <div class="form-group">
+          <label for="nombre">NOMBRE</label>
+          <input type="text" name="nombre" class="form-control" placeholder="Ingrese el nombre de la mascota"
+            [(ngModel)]="mascota.nombre">
+          <small class="form-text text-muted">Solo letras. Máximo 15 caracteres.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="raza">RAZA</label>
+          <input type="text" name="raza" class="form-control" placeholder="Ingrese la raza"
+            [(ngModel)]="mascota.raza">
+          <small class="form-text text-muted">Solo letras. Máximo 15 caracteres.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="edad">EDAD</label>
+          <input type="number" name="edad" class="form-control" placeholder="Ingrese la edad"
+            [(ngModel)]="mascota.edad">
+          <small class="form-text text-muted">Número mayor a 0.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="razonCita">RAZÓN DE LA CITA</label>
+          <input type="text" name="razonCita" class="form-control" placeholder="Ingrese la razón de la cita"
+            [(ngModel)]="mascota.razonCita">
+          <small class="form-text text-muted">Solo letras. Máximo 100 caracteres.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="clienteId">CLIENTE</label>
+          <select name="clienteId" class="form-control" [(ngModel)]="mascota.clienteId">
+            <option [ngValue]="0">Seleccione un cliente...</option>
+            <option *ngFor="let cliente of clientes" [ngValue]="cliente.idCliente">{{cliente.nombre}}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="responsableId">RESPONSABLE</label>
+          <select name="responsableId" class="form-control" [(ngModel)]="mascota.responsableId">
+            <option [ngValue]="0">Seleccione un responsable...</option>
+            <option *ngFor="let responsable of responsables" [ngValue]="responsable.idResponsable">{{responsable.nombre}}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="veterinariaId">VETERINARIA</label>
+          <select name="veterinariaId" class="form-control" [(ngModel)]="mascota.veterinariaId">
+            <option [ngValue]="0">Seleccione una veterinaria...</option>
+            <option *ngFor="let vet of veterinarias" [ngValue]="vet.idVeterinaria">{{vet.nombre}}</option>
+          </select>
+        </div>
+
+        <div>
+          <button type="button" class="btn btn-success" (click)="editarMascota()">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

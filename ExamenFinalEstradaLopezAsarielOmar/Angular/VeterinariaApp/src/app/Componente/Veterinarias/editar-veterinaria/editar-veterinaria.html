@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header"><h1>Editar Veterinaria</h1></div>
+    <div class="card-body">
+      <form>
+        <div class="form-group">
+          <label for="idVeterinaria">ID VETERINARIA</label>
+          <input type="number" name="idVeterinaria" class="form-control" placeholder="ID de la veterinaria"
+            [(ngModel)]="veterinaria.idVeterinaria" disabled>
+        </div>
+        <div class="form-group">
+          <label for="nombre">NOMBRE</label>
+          <input type="text" name="nombre" class="form-control" placeholder="Ingrese el nombre de la veterinaria"
+            [(ngModel)]="veterinaria.nombre">
+          <small class="form-text text-muted">Solo letras y espacios. Máximo 50 caracteres.</small>
+        </div>
+        <div class="form-group">
+          <label for="direccion">DIRECCIÓN</label>
+          <input type="text" name="direccion" class="form-control" placeholder="Ingrese la dirección"
+            [(ngModel)]="veterinaria.direccion">
+          <small class="form-text text-muted">Letras, números, puntos y espacios. Máximo 100 caracteres.</small>
+        </div>
+        <div class="form-group">
+          <label for="telefono">TELÉFONO</label>
+          <input type="text" name="telefono" class="form-control" placeholder="Ingrese el teléfono"
+            [(ngModel)]="veterinaria.telefono">
+          <small class="form-text text-muted">10 dígitos numéricos. Ejemplo: 1234567890</small>
+        </div>
+        <div>
+          <button type="button" class="btn btn-success" (click)="editarVeterinaria()">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

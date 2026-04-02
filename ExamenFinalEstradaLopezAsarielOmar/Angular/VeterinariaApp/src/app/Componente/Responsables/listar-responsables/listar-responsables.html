@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header"><h1>Lista de Responsables</h1></div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">NOMBRE</th>
+            <th scope="col">CONTACTO</th>
+            <th scope="col">VETERINARIA</th>
+            <th scope="col">ACCIONES</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (responsable of responsables; track responsable.idResponsable) {
+          <tr>
+            <td>{{responsable.idResponsable}}</td>
+            <td>{{responsable.nombre}}</td>
+            <td>{{responsable.contacto}}</td>
+            <td>{{responsable.veterinaria?.nombre}}</td>
+            <td>
+              <div class="btn-group" role="group">
+                <button type="button" class="btn btn-danger"><i class="bi bi-trash" (click)="eliminarButtom(responsable)"></i></button>
+                <button type="button" class="btn btn-warning"><i class="bi bi-pen" (click)="editarButtom(responsable)"></i></button>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

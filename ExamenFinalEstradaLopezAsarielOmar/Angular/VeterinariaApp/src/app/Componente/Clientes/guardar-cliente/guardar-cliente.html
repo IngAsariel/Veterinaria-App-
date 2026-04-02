@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header"><h1>Registrar Cliente</h1></div>
+    <div class="card-body">
+      <form>
+        <div class="form-group">
+          <label for="nombre">NOMBRE</label>
+          <input type="text" name="nombre" class="form-control" placeholder="Ingrese el nombre del cliente"
+            [(ngModel)]="cliente.nombre">
+          <small class="form-text text-muted">Solo letras y espacios. Máximo 50 caracteres.</small>
+        </div>
+        <div class="form-group">
+          <label for="direccion">DIRECCIÓN</label>
+          <input type="text" name="direccion" class="form-control" placeholder="Ingrese la dirección"
+            [(ngModel)]="cliente.direccion">
+          <small class="form-text text-muted">Letras, números, puntos y espacios. Máximo 100 caracteres.</small>
+        </div>
+        <div class="form-group">
+          <label for="contacto">CONTACTO</label>
+          <input type="text" name="contacto" class="form-control" placeholder="Ingrese el contacto"
+            [(ngModel)]="cliente.contacto">
+          <small class="form-text text-muted">10 dígitos numéricos. Ejemplo: 1234567890</small>
+        </div>
+        <div>
+          <button type="button" class="btn btn-success" (click)="guardarCliente()">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
